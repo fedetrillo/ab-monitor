@@ -3,11 +3,12 @@
   "id": "com.fedetrillo.ab_monitor",
   "title": "AB Monitor",
   "name": "AB Monitor",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "manufacturer": "Fede Trillo",
   "contact": "fedetrillo@gmail.com",
   "description": [
-    "Check your mix on a second pair of speakers with one click, no extra hardware. AB Monitor switches LUNA between your main monitors and a second pair (a small mono speaker, earbuds, a car-style pair), with mono, dim and both pairs matched in level, on any audio interface."
+    "Check your mix on a second pair of speakers with one click, no extra hardware. AB Monitor switches LUNA between your main monitors and a second pair (a small mono speaker, earbuds, a car-style pair), with mono, dim and both pairs matched in level, on any audio interface.",
+    " Two skins: a LUNA-style look or the original."
   ],
   "categories": [
     "Mixing & Mastering"
@@ -23,5 +24,6 @@
   "floating": true,
   "show_with_session": true,
   "width": 340,
-  "height": 660
+  "height": 660,
+  "unload_on_close": true
 }

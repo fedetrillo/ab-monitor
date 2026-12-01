@@ -1,7 +1,7 @@
 {
   "name": "ab_monitor",
   "private": true,
-  "version": "1.0.3",
+  "version": "1.1.0",
   "type": "module",
   "description": "AB Monitor, a LUNA Add On by Fede Trillo",
   "scripts": {

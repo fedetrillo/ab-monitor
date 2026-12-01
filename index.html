@@ -12,6 +12,7 @@
       --a: #ffb547; --a-glow: rgba(255, 181, 71, .35);
       --b: #62c8f0; --b-glow: rgba(98, 200, 240, .35);
       --warn: #f07b52;
+      --panel2: #363c46; --dim: #7d8590;
       --round: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif;
     }
     * { box-sizing: border-box; }
@@ -22,7 +23,8 @@
     .face { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 12px; }
 
     /* Top: name and language */
-    .top { display: flex; align-items: center; justify-content: space-between; }
+    .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; row-gap: 8px; }
+    .top .tools { margin-left: auto; }
     .top h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
     .tools { display: flex; align-items: center; gap: 6px; }
     .ver { font-size: 10.5px; font-weight: 500; color: var(--dim, #888); margin-left: 4px; cursor: default; user-select: none; }
@@ -134,6 +136,38 @@
     .top h1 { font-size: 16px; }
     .tools .hist { padding-left: 7px; padding-right: 8px; }
     #guideBtn b { font-weight: 800; }
+    [data-theme="grey"] { --plate: #3d4249; --panel: #474c54; --panel2: #535962; --well: #32363c; --edge: #5a606a; --silk: #c9cfd6; --dim: #a3aab3; }
+    .theme { display: flex; background: var(--well); border: 1px solid var(--edge); border-radius: 9px; padding: 2px; }
+    .theme button { width: 26px; height: 22px; border: 0; border-radius: 7px; background: none; display: grid; place-items: center; padding: 0; color: var(--dim); }
+    .theme button.on { background: var(--panel2); color: var(--text); }
+    .theme svg { width: 12px; height: 12px; }
+    .key.on { border-color: var(--acc); }
+    .key.on .led { background: var(--acc); box-shadow: 0 0 8px var(--acc); }
+    [data-color="yellow"] { --acc: #ffd23f; --acc2: #ffd23f; --ink: #1f1600; }
+    [data-color="orange"] { --acc: #ffa94d; --acc2: #ffa94d; --ink: #1f0c00; }
+    [data-color="red"]    { --acc: #ff6b6b; --acc2: #ff6b6b; --ink: #1f0508; }
+    [data-color="green"]  { --acc: #2ee6a6; --acc2: #2ee6a6; --ink: #0b1a10; }
+    [data-color="blue"]   { --acc: #4cc3ff; --acc2: #4cc3ff; --ink: #06131f; }
+    [data-color="pink"]   { --acc: #ff86c8; --acc2: #ff86c8; --ink: #1f0612; }
+    [data-color="purple"] { --acc: #c08bff; --acc2: #c08bff; --ink: #12081f; }
+    [data-theme="grey"][data-color="yellow"] { --acc: #ffdc66; --acc2: #ffdc66; }
+    [data-theme="grey"][data-color="orange"] { --acc: #ffbd73; --acc2: #ffbd73; }
+    [data-theme="grey"][data-color="red"]    { --acc: #ff8f8f; --acc2: #ff8f8f; }
+    [data-theme="grey"][data-color="green"]  { --acc: #5ff0bd; --acc2: #5ff0bd; }
+    [data-theme="grey"][data-color="blue"]   { --acc: #7fd4ff; --acc2: #7fd4ff; }
+    [data-theme="grey"][data-color="pink"]   { --acc: #ffa6d6; --acc2: #ffa6d6; }
+    [data-theme="grey"][data-color="purple"] { --acc: #d4adff; --acc2: #d4adff; }
+    .colors { position: relative; }
+    #colorBtn { width: 30px; height: 28px; border-radius: 9px; border: 1px solid var(--edge); background: var(--well); display: grid; place-items: center; padding: 0; }
+    #colorBtn i, .sw { width: 14px; height: 14px; border-radius: 50%; background: var(--acc); display: block; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+    #colorBtn.open { border-color: var(--acc); }
+    .menu { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: 150px; padding: 5px; background: var(--panel2); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); display: flex; flex-direction: column; }
+    .menu[hidden] { display: none; }
+    .menu button { display: flex; align-items: center; gap: 9px; border: 0; background: none; padding: 5px 8px; border-radius: 7px; font-weight: 700; font-size: 12px; text-align: left; }
+    .menu button:hover { background: var(--well); }
+    .menu button span { flex: 1; }
+    .menu button svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+    .menu button.on svg { visibility: visible; }
   </style>
 </head>
 <body>
@@ -142,6 +176,11 @@
       <h1>AB Monitor <span id="ver" class="ver"></span></h1>
       <div class="tools">
         <button id="undo" class="hist"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3 2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 7H10a4 4 0 0 1 0 8H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="undoLabel"></span></button>
+        <div class="colors"><button id="colorBtn" aria-haspopup="true"><i></i></button><div class="menu" id="colorMenu" hidden></div></div>
+        <div class="theme">
+          <button data-t="dark" id="tDark"><svg viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg></button>
+          <button data-t="grey" id="tGrey"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></button>
+        </div>
         <button id="guideBtn" aria-label="Guide"><b>?</b></button>
         <select id="lang" class="lang" aria-label="Language"></select>
       </div>
@@ -200,6 +239,7 @@
   </div>
 
   <script src="vendor/luna.global.js"></script>
+  <script src="closeout.js"></script>
   <script src="copy.js"></script>
   <script src="winfit.js"></script>
   <script src="tour.js"></script>

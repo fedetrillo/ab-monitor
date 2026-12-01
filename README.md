@@ -5,8 +5,7 @@ switches LUNA between your main monitors and a second pair (a small mono speaker
 car-style pair), with mono, dim and both pairs matched in level, on any audio interface.
 
 <p>
-  <img src="docs/screenshot-a.png" alt="AB Monitor, A playing" width="300">
-  <img src="docs/screenshot-b.png" alt="AB Monitor, B playing" width="300">
+  <img src="docs/screenshot.png" alt="AB Monitor" width="600">
 </p>
 
 ## Features

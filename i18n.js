@@ -4,6 +4,8 @@
 
 const I18N = {
   es: {
+    color: "Color", cYellow: "Amarillo", cOrange: "Naranja", cRed: "Rojo", cGreen: "Verde", cBlue: "Azul", cPink: "Rosa", cPurple: "Morado",
+    themeDark: "Oscuro", themeGrey: "Gris",
     report: 'Informe copiado: pégalo en un mensaje al desarrollador', reportTip: 'Alt-clic: copiar un informe',
     _name: 'Español',
     language: 'Idioma',
@@ -75,6 +77,8 @@ const I18N = {
     help7: 'Puedes poner nombre a tus altavoces: doble clic en A o B (o en el lápiz) y escribe, por ejemplo, Genelec o Auratone. Enter guarda, Esc cancela, y si lo dejas vacío vuelve el nombre de la salida.',
   },
   en: {
+    color: "Colour", cYellow: "Yellow", cOrange: "Orange", cRed: "Red", cGreen: "Green", cBlue: "Blue", cPink: "Pink", cPurple: "Purple",
+    themeDark: "Dark", themeGrey: "Grey",
     report: 'Report copied: paste it in a message to the developer', reportTip: 'Alt-click: copy a report',
     _name: 'English',
     language: 'Language',
@@ -146,6 +150,8 @@ const I18N = {
     help7: 'You can name your speakers: double-click A or B (or the pencil) and type, for example, Genelec or Auratone. Enter saves, Esc cancels, and leaving it empty brings back the output\'s name.',
   },
   fr: {
+    color: "Couleur", cYellow: "Jaune", cOrange: "Orange", cRed: "Rouge", cGreen: "Vert", cBlue: "Bleu", cPink: "Rose", cPurple: "Violet",
+    themeDark: "Sombre", themeGrey: "Gris",
     report: 'Rapport copié : collez-le dans un message au développeur', reportTip: 'Alt-clic : copier un rapport',
     _name: 'Français',
     language: 'Langue',
@@ -217,6 +223,8 @@ const I18N = {
     help7: 'Vous pouvez nommer vos enceintes : double-cliquez sur A ou B (ou sur le crayon) et tapez, par exemple, Genelec ou Auratone. Entrée enregistre, Échap annule, et un nom vide remet celui de la sortie.',
   },
   de: {
+    color: "Farbe", cYellow: "Gelb", cOrange: "Orange", cRed: "Rot", cGreen: "Grün", cBlue: "Blau", cPink: "Pink", cPurple: "Lila",
+    themeDark: "Dunkel", themeGrey: "Grau",
     report: 'Bericht kopiert: füge ihn in eine Nachricht an den Entwickler ein', reportTip: 'Alt-Klick: Bericht kopieren',
     _name: 'Deutsch',
     language: 'Sprache',
@@ -288,6 +296,8 @@ const I18N = {
     help7: 'Du kannst deine Lautsprecher benennen: Doppelklick auf A oder B (oder auf den Stift) und tippe zum Beispiel Genelec oder Auratone. Enter speichert, Esc bricht ab, und ein leerer Name bringt den Namen des Ausgangs zurück.',
   },
   it: {
+    color: "Colore", cYellow: "Giallo", cOrange: "Arancione", cRed: "Rosso", cGreen: "Verde", cBlue: "Blu", cPink: "Rosa", cPurple: "Viola",
+    themeDark: "Scuro", themeGrey: "Grigio",
     report: 'Rapporto copiato: incollalo in un messaggio allo sviluppatore', reportTip: 'Alt-clic: copia un rapporto',
     _name: 'Italiano',
     language: 'Lingua',
@@ -359,6 +369,8 @@ const I18N = {
     help7: 'Puoi dare un nome ai tuoi diffusori: doppio clic su A o B (o sulla matita) e scrivi, per esempio, Genelec o Auratone. Invio salva, Esc annulla, e se lo lasci vuoto torna il nome dell\'uscita.',
   },
   pt: {
+    color: "Cor", cYellow: "Amarelo", cOrange: "Laranja", cRed: "Vermelho", cGreen: "Verde", cBlue: "Azul", cPink: "Rosa", cPurple: "Roxo",
+    themeDark: "Escuro", themeGrey: "Cinzento",
     report: 'Relatório copiado: cola-o numa mensagem ao programador', reportTip: 'Alt-clique: copiar um relatório',
     _name: 'Português',
     language: 'Idioma',
@@ -430,6 +442,8 @@ const I18N = {
     help7: 'Podes dar nome às tuas colunas: duplo clique em A ou B (ou no lápis) e escreve, por exemplo, Genelec ou Auratone. Enter guarda, Esc cancela, e se o deixares vazio volta o nome da saída.',
   },
   ca: {
+    color: "Color", cYellow: "Groc", cOrange: "Taronja", cRed: "Vermell", cGreen: "Verd", cBlue: "Blau", cPink: "Rosa", cPurple: "Morat",
+    themeDark: "Fosc", themeGrey: "Gris",
     report: "Informe copiat: enganxa'l en un missatge al desenvolupador", reportTip: 'Alt-clic: copiar un informe',
     _name: 'Català',
     language: 'Idioma',
